@@ -1,76 +1,57 @@
-# Pruebas TDD - Carrito de Compras (Librería)
+# Pruebas TDD - Carrito de Compras (Libreria)
 
 Este proyecto implementa el ciclo TDD con 3 fases: RED, GREEN y REFACTOR.
 
-## Requisitos a probar
+## Requisitos probados
 
 1. **Eliminar productos del carrito** - Por nombre del producto
-2. **Calcular el total del carrito** - Suma de (precio × cantidad) de cada producto
+2. **Calcular el total del carrito** - Suma de (precio x cantidad) de cada producto
 3. **Vaciar el carrito** - Eliminar todos los productos de una vez
 
-## Estructura de carpetas
+## Estructura
 
 ```
 /red           -> Solo pruebas (deben fallar = ROJO)
-/green         -> Código mínimo que pasa las pruebas (VERDE)
-/refactor      -> Código robusto con FastAPI (REFACTOR)
-/README_pruebas.md
-/main.py       -> Menú para ejecutar cada fase
+/green         -> Codigo minimo que pasa las pruebas (VERDE)
+/refactor      -> Codigo robusto con FastAPI (REFACTOR)
+main.py        -> Menu para ejecutar cada fase
+README_pruebas.md
 ```
 
-## Uso
-
-Ejecutar el menú principal:
+## Uso - EL PROFE SOLO EJECUTA ESTO
 
 ```bash
 python main.py
 ```
 
-Opciones disponibles:
+El programa automaticamente:
+1. Verifica si las dependenciasestan instaladas
+2. Si no estan, las instala (pytest, fastapi, uvicorn, etc.)
+3. Muestra el menu para seleccionar la fase
+
+## Opciones del menu
+
 - **[1] FASE RED** - Ejecutar pruebas (deben fallar, pantalla ROJA)
 - **[2] FASE GREEN** - Ejecutar pruebas (deben pasar, pantalla VERDE)
 - **[3] FASE REFACTOR** - Ejecutar pruebas + iniciar API
 - **[4] Salir**
 
-## Ejecutar cada fase manualmente
+## Para tomar fotos
 
-### FASE RED (pruebas sin código)
-```bash
-cd red
-pip install -r requirements.txt
-pytest -v
-```
-**Resultado esperado**: TODAS LAS PRUEBAS FALLAN (ROJO)
+1. Ejecutar **FASE RED** -> Capturar pantalla ROJA
+2. Ejecutar **FASE GREEN** -> Capturar pantalla VERDE
+3. Ejecutar **FASE REFACTOR** -> Capturar pantalla VERDE + API
 
-### FASE GREEN (código mínimo)
-```bash
-cd green
-pip install -r requirements.txt
-pytest -v
-```
-**Resultado esperado**: TODAS LAS PRUEBAS PASAN (VERDE)
+## Endpoints API (solo en FASE REFACTOR)
 
-### FASE REFACTOR (FastAPI robusto)
-```bash
-cd refactor
-pip install -r requirements.txt
-pytest -v                    # Pruebas unitarias
-uvicorn app:app --reload     # Iniciar API en http://localhost:8000
-```
+| Metodo | Endpoint |
+|--------|----------|
+| GET | `/` |
+| GET | `/carrito` |
+| POST | `/carrito/agregar` |
+| DELETE | `/carrito/eliminar/{nombre}` |
+| GET | `/carrito/total` |
+| DELETE | `/carrito/vaciar` |
+| GET | `/health` |
 
-## Endpoints API (FASE REFACTOR)
-
-| Método | Endpoint | Descripción |
-|--------|----------|-------------|
-| GET | `/carrito` | Ver carrito actual |
-| POST | `/carrito/agregar` | Agregar producto |
-| DELETE | `/carrito/eliminar/{nombre}` | Eliminar por nombre |
-| GET | `/carrito/total` | Ver total |
-| DELETE | `/carrito/vaciar` | Vaciar carrito |
-
-## Captura de pantalla
-
-Para tomar fotos del proceso:
-1. Ejecutar **FASE RED** → Capturar pantalla ROJA (pruebas fallan)
-2. Ejecutar **FASE GREEN** → Capturar pantalla VERDE (pruebas pasan)
-3. Ejecutar **FASE REFACTOR** → Capturar pantalla VERDE + API funcionando
+Acceder a documentacion interactiva: http://localhost:8000/docs
