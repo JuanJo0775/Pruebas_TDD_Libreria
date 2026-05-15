@@ -15,4 +15,4 @@ class CarritoResponse(BaseModel):
 
 class MensajeResponse(BaseModel):
     mensaje: str
-    succes: bool = True
+    success: bool = True
